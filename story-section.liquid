@@ -1,0 +1,468 @@
+<style>
+  .csc-section {
+    padding: 60px 40px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .csc-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .csc-content {
+    padding-right: 40px;
+  }
+
+  .csc-label {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 16px;
+  }
+
+  .csc-heading {
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: #2c2c2c;
+  }
+
+  .csc-text-wrapper {
+    position: relative;
+  }
+
+  /* UPDATED: Added smooth height animation */
+  .csc-text-content {
+    position: relative;
+    min-height: 75px;
+    overflow: hidden;
+    transition: height 0.6s ease;
+  }
+
+  .csc-description {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #4a4a4a;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .csc-description.csc-hiding {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  .csc-description.csc-hidden {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .csc-full-story {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #4a4a4a;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .csc-full-story.csc-hidden {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .csc-full-story.csc-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .csc-button-wrapper {
+    margin-top: 32px;
+  }
+
+  .csc-custom-button {
+    display: inline-block;
+    background-color: {{ section.settings.button_color }};
+    color: #000;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    position: relative;
+    box-shadow: 4px 4px 0 0 #000;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    border: 3px solid #000;
+    transform: translate(0, 0);
+  }
+
+  .csc-custom-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 #000;
+  }
+
+  .csc-custom-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #000;
+  }
+
+  .csc-image-wrapper {
+    position: relative;
+    perspective: 1000px;
+  }
+
+  .csc-polaroid {
+    background: white;
+    padding: 20px;
+    padding-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: rotate(3deg);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 430px;
+    margin: 0 auto;
+  }
+
+  .csc-polaroid.csc-straight {
+    transform: rotate(0deg);
+  }
+
+  .csc-polaroid:hover {
+    transform: rotate(0deg);
+  }
+
+  .csc-image-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 95%;
+    overflow: hidden;
+    background-color: #f5f5f5;
+  }
+
+  .csc-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+  }
+
+  .csc-image.csc-hidden {
+    opacity: 0;
+  }
+
+  .csc-caption-container {
+    position: relative;
+    min-height: 40px;
+    margin-top: 15px;
+  }
+
+  .csc-image-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+    font-style: italic;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .csc-image-caption.csc-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (max-width: 968px) {
+    .csc-section {
+      padding: 60px 30px;
+    }
+
+    .csc-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .csc-image-wrapper {
+      order: -1;
+    }
+
+    .csc-content {
+      padding-right: 0;
+      order: 1;
+    }
+
+    .csc-heading {
+      font-size: 36px;
+    }
+
+    .csc-polaroid {
+      max-width: 400px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .csc-section {
+      padding: 40px 20px;
+    }
+
+    .csc-heading {
+      font-size: 34px;
+    }
+    .csc-description, .csc-full-story {
+    font-size: 18px;
+    }
+
+    .csc-polaroid {
+      max-width: 100%;
+    }
+
+    .csc-custom-button {
+      padding: 14px 32px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<section class="csc-section">
+  <div class="csc-container">
+    <div class="csc-content">
+      <div class="csc-label">{{ section.settings.label_text }}</div>
+      <h2 class="csc-heading">{{ section.settings.heading }}</h2>
+      
+      <div class="csc-text-wrapper" id="csc-text-wrapper-{{ section.id }}">
+        <div class="csc-text-content" id="csc-text-content-{{ section.id }}">
+          <div class="csc-description" id="csc-description-{{ section.id }}">
+            {{ section.settings.description }}
+          </div>
+
+          <div class="csc-full-story csc-hidden" id="csc-full-story-{{ section.id }}">
+            {{ section.settings.full_story }}
+          </div>
+        </div>
+
+        <div class="csc-button-wrapper" id="csc-button-wrapper-{{ section.id }}">
+          <a href="#" class="csc-custom-button" id="csc-toggle-btn-{{ section.id }}">
+            <span id="csc-btn-text-{{ section.id }}">Read Full Story</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="csc-image-wrapper">
+      <div class="csc-polaroid" id="csc-polaroid-{{ section.id }}">
+        <div class="csc-image-container">
+          {% if section.settings.image_1 %}
+            <img 
+              src="{{ section.settings.image_1 | img_url: '800x' }}" 
+              alt="{{ section.settings.image_1.alt | escape }}"
+              class="csc-image"
+              id="csc-image-1-{{ section.id }}"
+              loading="lazy"
+            >
+          {% endif %}
+          {% if section.settings.image_2 %}
+            <img 
+              src="{{ section.settings.image_2 | img_url: '800x' }}" 
+              alt="{{ section.settings.image_2.alt | escape }}"
+              class="csc-image csc-hidden"
+              id="csc-image-2-{{ section.id }}"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+        <div class="csc-caption-container">
+          <p class="csc-image-caption" id="csc-caption-1-{{ section.id }}">
+            {{ section.settings.image_1_caption }}
+          </p>
+          <p class="csc-image-caption csc-hidden" id="csc-caption-2-{{ section.id }}">
+            {{ section.settings.image_2_caption }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    const sectionId = '{{ section.id }}';
+    const toggleBtn = document.getElementById('csc-toggle-btn-' + sectionId);
+    const btnText = document.getElementById('csc-btn-text-' + sectionId);
+    const description = document.getElementById('csc-description-' + sectionId);
+    const fullStory = document.getElementById('csc-full-story-' + sectionId);
+    const textContent = document.getElementById('csc-text-content-' + sectionId);
+    const image1 = document.getElementById('csc-image-1-' + sectionId);
+    const image2 = document.getElementById('csc-image-2-' + sectionId);
+    const caption1 = document.getElementById('csc-caption-1-' + sectionId);
+    const caption2 = document.getElementById('csc-caption-2-' + sectionId);
+    const polaroid = document.getElementById('csc-polaroid-' + sectionId);
+
+    let isExpanded = false;
+    let isAnimating = false;
+
+    toggleBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+
+      if (isAnimating) return;
+      isAnimating = true;
+
+      isExpanded = !isExpanded;
+
+      const descHeight = description.offsetHeight;
+      const fullHeight = fullStory.scrollHeight;
+
+      if (isExpanded) {
+        btnText.textContent = 'Go Back';
+
+        description.classList.add('csc-hiding');
+
+        textContent.style.height = descHeight + 'px';
+        requestAnimationFrame(() => {
+          textContent.style.height = fullHeight + 'px';
+        });
+
+        setTimeout(() => {
+          description.classList.add('csc-hidden');
+          fullStory.classList.remove('csc-hidden');
+
+          void fullStory.offsetWidth;
+          fullStory.classList.add('csc-visible');
+        }, 500);
+
+        if (image1) image1.classList.add('csc-hidden');
+        if (image2) image2.classList.remove('csc-hidden');
+        if (caption1) caption1.classList.add('csc-hidden');
+        if (caption2) caption2.classList.remove('csc-hidden');
+
+        polaroid.classList.add('csc-straight');
+
+        setTimeout(() => {
+          isAnimating = false;
+        }, 1200);
+
+      } else {
+        btnText.textContent = 'Read Full Story';
+
+        fullStory.classList.remove('csc-visible');
+
+        textContent.style.height = fullHeight + 'px';
+        requestAnimationFrame(() => {
+          textContent.style.height = descHeight + 'px';
+        });
+
+        setTimeout(() => {
+          fullStory.classList.add('csc-hidden');
+          description.classList.remove('csc-hidden');
+          description.classList.remove('csc-hiding');
+
+          void description.offsetWidth;
+        }, 600);
+
+        if (image1) image1.classList.remove('csc-hidden');
+        if (image2) image2.classList.add('csc-hidden');
+        if (caption1) caption1.classList.remove('csc-hidden');
+        if (caption2) caption2.classList.add('csc-hidden');
+
+        polaroid.classList.remove('csc-straight');
+
+        setTimeout(() => {
+          isAnimating = false;
+        }, 1200);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom Story",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#e8e6d5"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Label & Accent Color",
+      "default": "#8fb569"
+    },
+    {
+      "type": "text",
+      "id": "label_text",
+      "label": "Label Text",
+      "default": "OUR ROOTS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "MY GRANDAD, MY STORY"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description (Initial Text)",
+      "default": "<p>\"Hi there! My name is Emilio, and I'm the founder of Yeubo. This is my granddad.\"</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "full_story",
+      "label": "Full Story (Expanded Text)",
+      "default": "<p>The full story goes here. You can write the complete narrative that will appear when the user clicks \"Read Full Story\".</p>"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#8fb569"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1 (Initial)"
+    },
+    {
+      "type": "text",
+      "id": "image_1_caption",
+      "label": "Image 1 Caption",
+      "default": "Where it all began."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2 (After Click)"
+    },
+    {
+      "type": "text",
+      "id": "image_2_caption",
+      "label": "Image 2 Caption",
+      "default": "The journey continues."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Story"
+    }
+  ]
+}
+{% endschema %}
